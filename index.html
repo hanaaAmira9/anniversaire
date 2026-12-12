@@ -41,6 +41,256 @@
         }
         .scene.active { display: flex; }
 
+        .intro-scene {
+            gap: 0.8rem;
+            background: linear-gradient(rgba(80, 35, 0, 0.35), rgba(80, 35, 0, 0.35)), url("bg.jpg") center center / cover no-repeat fixed;
+        }
+        .rose-icon {
+            color: #ff7600;
+            font-size: clamp(2.5rem, 10vw, 4rem);
+            animation: lockFloat 3.2s ease-in-out infinite;
+        }
+        @keyframes lockFloat {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            35% { transform: translateY(-10px) rotate(3deg); }
+            65% { transform: translateY(-4px) rotate(-1deg); }
+        }
+        .intro-title {
+            color: #fff;
+            font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-align: center;
+            text-shadow: 0 0 20px #a93e00;
+            text-transform: uppercase;
+        }
+        .secret-form {
+            position: relative;
+            display: flex;
+            width: min(100%, 260px);
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .secret-input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 2px solid #ff7600;
+            border-radius: 50px;
+            outline: none;
+            background: rgba(100, 40, 0, 0.55);
+            color: #fff;
+            font: 500 1.2rem Georgia, 'Times New Roman', serif;
+            letter-spacing: 8px;
+            text-align: center;
+        }
+        .secret-input::placeholder { color: rgba(255, 255, 255, 0.8); letter-spacing: 1px; }
+        .hint-btn {
+            position: absolute;
+            top: 5px;
+            right: -48px;
+            border: 0;
+            background: transparent;
+            color: #ffb347;
+            font-size: 1.8rem;
+            cursor: pointer;
+            animation: hintPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes hintPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .hint-btn.urgent { color: #fff; }
+        .numpad {
+            display: grid;
+            width: min(100%, 240px);
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+        .numpad-btn {
+            display: flex;
+            aspect-ratio: 1;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 0;
+            border: 2px solid #ff7600;
+            border-radius: 16px;
+            background: rgba(130, 50, 0, 0.48);
+            color: #fff;
+            font: 600 1.1rem Georgia, 'Times New Roman', serif;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .numpad-btn:hover, .numpad-btn:focus-visible { background: #d95700; }
+        .numpad-btn:active { transform: scale(0.92); }
+        .error-message {
+            min-height: 1.2rem;
+            color: #fff;
+            font: 0.8rem Arial, sans-serif;
+            text-align: center;
+        }
+        .music-ctrl {
+            position: fixed;
+            top: max(16px, env(safe-area-inset-top));
+            right: 18px;
+            z-index: 1200;
+            display: grid;
+            width: 46px;
+            height: 46px;
+            place-items: center;
+            border: 1px solid #ffb347;
+            border-radius: 50%;
+            background: rgba(130, 50, 0, 0.9);
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+        .music-ctrl:hover { background: #d95700; }
+        .special-message, .love-code-success {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            z-index: 1100;
+            width: max-content;
+            max-width: 90vw;
+            color: #fff;
+            opacity: 0;
+            pointer-events: none;
+            text-align: center;
+            text-shadow: 0 0 18px #ff7600, 0 0 40px #a93e00;
+            transform: translate(-50%, -50%) scale(0.6);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        .special-message {
+            padding: 1rem 1.4rem;
+            border: 1px solid #ffb347;
+            border-radius: 16px;
+            background: rgba(130, 50, 0, 0.94);
+            font: 1rem/1.5 Arial, sans-serif;
+        }
+        .special-message.show, .love-code-success.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        .love-code-success {
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-style: italic;
+            font-weight: 700;
+            letter-spacing: 3px;
+            animation: successPulse 1.4s ease-in-out infinite alternate;
+        }
+        @keyframes successPulse {
+            from { text-shadow: 0 0 18px #ff7600, 0 0 40px #a93e00; }
+            to { text-shadow: 0 0 32px #ffb347, 0 0 70px #d95700; }
+        }
+        .kiss-scene {
+            background: linear-gradient(rgba(85, 35, 0, 0.62), rgba(85, 35, 0, 0.62)), url("bg.jpg") center / cover no-repeat fixed;
+        }
+        .love-question-overlay, .love-success-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            background: rgba(105, 43, 0, 0.78);
+            backdrop-filter: blur(8px);
+            transition: opacity 0.6s;
+        }
+        .love-question-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .love-question-text {
+            color: #fff;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            font-style: italic;
+            letter-spacing: 3px;
+            text-align: center;
+            text-shadow: 0 0 30px #ff7600, 0 0 60px #a93e00;
+            animation: readyPulse 2s ease-in-out infinite;
+        }
+        @keyframes readyPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .love-buttons {
+            position: relative;
+            display: flex;
+            min-width: min(300px, 85vw);
+            min-height: 90px;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(20px, 5vw, 50px);
+            flex-wrap: wrap;
+        }
+        .love-btn-yes, .love-btn-no {
+            border-radius: 50px;
+            font: 700 clamp(1rem, 3vw, 1.4rem) Georgia, 'Times New Roman', serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        .love-btn-yes {
+            padding: 16px 46px;
+            border: 0;
+            background: linear-gradient(135deg, #ff9a3c, #a93e00);
+            color: #fff;
+            box-shadow: 0 0 24px rgba(255, 118, 0, 0.5);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .love-btn-yes:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 0 38px rgba(255, 118, 0, 0.75);
+        }
+        .love-btn-no {
+            position: relative;
+            padding: 14px 36px;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            background: transparent;
+            color: #fff;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .love-btn-no.fleeing { transition: transform 0.2s ease; }
+        .love-btn-no.vanished {
+            opacity: 0;
+            transform: scale(0) rotate(720deg);
+            pointer-events: none;
+        }
+        .love-success-overlay {
+            z-index: 6;
+            gap: 1.3rem;
+            background: rgba(105, 43, 0, 0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .love-success-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .love-success-hearts { font-size: 4rem; animation: readyPulse 1.4s ease-in-out infinite; }
+        .love-success-text {
+            color: #fff;
+            font-size: clamp(2rem, 7vw, 4rem);
+            font-style: italic;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 0 30px #ff7600, 0 0 60px #a93e00;
+        }
+        .continue-btn {
+            padding: 13px 38px;
+            border: 2px solid #ffb347;
+            border-radius: 50px;
+            background: transparent;
+            color: #fff;
+            font: 600 1rem Georgia, 'Times New Roman', serif;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        .continue-btn:hover { background: #a93e00; }
+
         .envelope-scene, .question-scene, .vinyl-scene {
             background: #ffffff url("bg.jpg") center center / cover no-repeat fixed;
         }
@@ -81,7 +331,7 @@
             50% { transform: scale(1.04); }
         }
         .envelope-img {
-            width: clamp(200px, 42vw, 300px);
+            width: clamp(300px, 42vw, 300px);
             filter: drop-shadow(0 0 24px var(--rose-bright));
         }
         .envelope-label {
@@ -117,6 +367,21 @@
             color: #ffffff;
             font-size: clamp(1.3rem, 5vw, 2rem);
             line-height: 1.65;
+        }
+        .thanks-scene {
+            background: linear-gradient(rgba(85, 35, 0, 0.45), rgba(85, 35, 0, 0.45)), url("bg.jpg") center / cover no-repeat fixed;
+        }
+        .thanks-card {
+            width: min(92vw, 560px);
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            border: 1px solid rgba(255, 190, 130, 0.75);
+            border-radius: 24px;
+            background: rgba(130, 50, 0, 0.9);
+            color: #fff;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            line-height: 1.6;
+            text-align: center;
+            text-shadow: 0 0 18px rgba(255, 118, 0, 0.6);
         }
         .answer-list {
             display: grid;
@@ -449,6 +714,7 @@
         @media (max-width: 420px) {
             .question-card { padding: 1.2rem; }
             .answer-option { font-size: 0.95rem; }
+            .hint-btn { right: -38px; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; }
@@ -456,10 +722,57 @@
     </style>
 </head>
 <body>
+    <audio id="bgMusic" src="musique.mp3" loop preload="auto"></audio>
+    <button id="musicToggle" class="music-ctrl muted" type="button" aria-label="Activer la musique">
+        <i class="fa-solid fa-volume-xmark"></i>
+    </button>
+
+    <div class="special-message" id="specialMessage" role="status" aria-live="polite">Le code est la date anniversaire teay : xxxx</div>
+    <div class="love-code-success" id="loveCodeSuccess" aria-live="polite">Je t’aime  </div>
+
+    <section class="scene intro-scene" id="sceneCode">
+        <div class="rose-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></div>
+        <h1 class="intro-title">For you Mahdi</h1>
+        <div class="secret-form">
+            <input class="secret-input" id="secretCode" type="password" placeholder="Code secret" maxlength="4" inputmode="none" readonly aria-label="Code secret" />
+            <button class="hint-btn" id="hintButton" type="button" aria-label="Afficher l’indice">💡</button>
+            <div class="numpad" id="numpad">
+                <button class="numpad-btn" type="button" data-key="1">1</button>
+                <button class="numpad-btn" type="button" data-key="2">2</button>
+                <button class="numpad-btn" type="button" data-key="3">3</button>
+                <button class="numpad-btn" type="button" data-key="4">4</button>
+                <button class="numpad-btn" type="button" data-key="5">5</button>
+                <button class="numpad-btn" type="button" data-key="6">6</button>
+                <button class="numpad-btn" type="button" data-key="7">7</button>
+                <button class="numpad-btn" type="button" data-key="8">8</button>
+                <button class="numpad-btn" type="button" data-key="9">9</button>
+                <button class="numpad-btn" type="button" data-key="clear" aria-label="Effacer"><i class="fa-solid fa-delete-left"></i></button>
+                <button class="numpad-btn" type="button" data-key="0">0</button>
+                <button class="numpad-btn" type="button" data-key="enter">OK</button>
+            </div>
+            <div class="error-message" id="errorMsg" role="alert"></div>
+        </div>
+    </section>
+
+    <section class="scene kiss-scene" id="sceneKiss">
+        <div class="love-question-overlay" id="loveQuestionOverlay">
+            <div class="love-question-text">Rak wajed l surprise ?</div>
+            <div class="love-buttons" id="loveButtons">
+                <button class="love-btn-yes" id="btnYes" type="button">Oui ❤️</button>
+                <button class="love-btn-no" id="btnNo" type="button">Non 💔</button>
+            </div>
+        </div>
+        <div class="love-success-overlay" id="loveSuccessOverlay">
+            <div class="love-success-hearts">💖🧡💖</div>
+            <div class="love-success-text">Let’s celebrate! ❤️</div>
+            <button class="continue-btn" id="continueBtn" type="button">Continue ✨</button>
+        </div>
+    </section>
+
     <section class="scene active envelope-scene" id="sceneEnvelope">
         <div class="stars-container" id="starsContainer"></div>
         <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="Ouvrir l'enveloppe">
-            <img class="envelope-img" src="1.jpeg" alt="Enveloppe" />
+            <img class="envelope-img" src="1.png" alt="Enveloppe" />
             <p class="envelope-label">Ouvre ton enveloppe</p>
         </div>
     </section>
@@ -472,6 +785,11 @@
             <div class="question-status" id="questionStatus" role="status" aria-live="polite"></div>
         </div>
         <button class="next-button" id="nextQuestion" type="button" disabled>التالي</button>
+    </section>
+
+    <section class="scene thanks-scene" id="sceneThanks">
+        <div class="thanks-card">Grâce à tes réponses, voici un petit message rien que pour toi ❤️</div>
+        <button class="continue-button" id="showBirthdayMessage" type="button">Découvrir mon message </button>
     </section>
 
     <section class="scene birthday-scene" id="sceneBirthday">
@@ -512,7 +830,7 @@
             </div>
             <div class="cake-msg-celebration" id="cakeCelebration">🎉 Happy birthday to the extraordinary person who lights up my life 🎉</div>
         </div>
-        <button class="continue-button" id="toMusic" type="button">الموسيقى 🎵</button>
+        <button class="continue-button" id="toMusic" type="button">Continuer</button>
     </section>
 
     <canvas id="fireworksCanvas"></canvas>
@@ -537,8 +855,13 @@
                     answers: ['أكثر حباً وتعلقاً.', 'نبني بيتنا وعائلتنا.', 'نحقق أحلامنا معاً.', 'كل ما سبق.']
                 }
             ];
-            const sceneIds = ['sceneEnvelope', 'sceneQuestions', 'sceneBirthday', 'sceneVinyl', 'sceneCake'];
+            const sceneIds = ['sceneEnvelope', 'sceneCode', 'sceneKiss', 'sceneQuestions', 'sceneThanks', 'sceneBirthday', 'sceneVinyl', 'sceneCake'];
+            const secretCode = '2307';
             let currentScene = 'sceneEnvelope';
+            let wrongCodeAttempts = 0;
+            let codeAccepted = false;
+            let noBtnFleeCount = 0;
+            let noBtnVanished = false;
             let questionIndex = 0;
             const answersByQuestion = Array(questions.length).fill(null);
             let nextCandleIndex = 0;
@@ -554,10 +877,101 @@
             let fwInterval;
             let sparks = [];
 
+            const secretInput = document.getElementById('secretCode');
+            const errorMessage = document.getElementById('errorMsg');
+            const hintButton = document.getElementById('hintButton');
+            const codeSuccessMessage = document.getElementById('loveCodeSuccess');
+            const specialMessage = document.getElementById('specialMessage');
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggle = document.getElementById('musicToggle');
+            let musicPlaying = false;
+
+            function updateMusicIcon() {
+                musicToggle.innerHTML = musicPlaying
+                    ? '<i class="fa-solid fa-volume-high"></i>'
+                    : '<i class="fa-solid fa-volume-xmark"></i>';
+                musicToggle.classList.toggle('muted', !musicPlaying);
+                musicToggle.setAttribute('aria-label', musicPlaying ? 'Couper la musique' : 'Activer la musique');
+            }
+
+            async function playBackgroundMusic() {
+                try {
+                    await bgMusic.play();
+                    musicPlaying = true;
+                } catch (error) {
+                    musicPlaying = false;
+                    console.warn('La lecture automatique de la musique a été refusée.', error);
+                }
+                updateMusicIcon();
+            }
+
+            musicToggle.addEventListener('click', event => {
+                event.stopPropagation();
+                if (musicPlaying) {
+                    bgMusic.pause();
+                    musicPlaying = false;
+                    updateMusicIcon();
+                } else {
+                    playBackgroundMusic();
+                }
+            });
+            bgMusic.addEventListener('play', () => {
+                musicPlaying = true;
+                updateMusicIcon();
+            });
+            bgMusic.addEventListener('pause', () => {
+                musicPlaying = false;
+                updateMusicIcon();
+            });
+
+            function checkSecretCode() {
+                if (codeAccepted) return;
+                if (secretInput.value === secretCode) {
+                    codeAccepted = true;
+                    errorMessage.textContent = '';
+                    hintButton.classList.remove('urgent');
+                    document.querySelectorAll('.numpad-btn').forEach(button => { button.disabled = true; });
+                    codeSuccessMessage.classList.add('show');
+                    setTimeout(() => {
+                        codeSuccessMessage.classList.remove('show');
+                        goScene('sceneKiss');
+                    }, 1800);
+                    return;
+                }
+
+                wrongCodeAttempts++;
+                secretInput.value = '';
+                errorMessage.textContent = 'Code incorrect, réessaie.';
+                if (wrongCodeAttempts >= 2) hintButton.classList.add('urgent');
+            }
+
+            document.querySelectorAll('.numpad-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (codeAccepted) return;
+                    const key = button.dataset.key;
+                    if (key === 'clear') {
+                        secretInput.value = secretInput.value.slice(0, -1);
+                        errorMessage.textContent = '';
+                    } else if (key === 'enter') {
+                        checkSecretCode();
+                    } else if (secretInput.value.length < 4) {
+                        secretInput.value += key;
+                        errorMessage.textContent = '';
+                    }
+                });
+            });
+
+            hintButton.addEventListener('click', () => {
+                specialMessage.classList.add('show');
+                setTimeout(() => specialMessage.classList.remove('show'), 2600);
+            });
+
             function goScene(sceneId) {
                 sceneIds.forEach(id => document.getElementById(id).classList.toggle('active', id === sceneId));
                 currentScene = sceneId;
                 if (sceneId === 'sceneQuestions') renderQuestion();
+                if (sceneId === 'sceneKiss') initKissScene();
+                if (sceneId === 'sceneThanks') startFireworks();
                 if (sceneId === 'sceneBirthday') runBirthdayAnimation();
                 if (sceneId === 'sceneCake') initCakeScene();
                 if (sceneId === 'sceneVinyl') {
@@ -566,8 +980,83 @@
                     document.getElementById('vinylDisc').classList.remove('playing');
                 }
                 if (sceneId !== 'sceneCake' && micActive) stopMicDetection();
-                if (sceneId !== 'sceneCake') stopFireworks();
+                if (sceneId !== 'sceneCake' && sceneId !== 'sceneThanks') stopFireworks();
             }
+
+            function initKissScene() {
+                noBtnFleeCount = 0;
+                noBtnVanished = false;
+                document.getElementById('loveQuestionOverlay').classList.remove('hidden');
+                document.getElementById('loveSuccessOverlay').classList.remove('show');
+                const noButton = document.getElementById('btnNo');
+                noButton.style.display = '';
+                noButton.style.transform = '';
+                noButton.style.opacity = '1';
+                noButton.style.pointerEvents = 'auto';
+                noButton.textContent = 'No 💔';
+                noButton.classList.remove('vanished', 'fleeing');
+                setupFleeingButton();
+            }
+
+            function setupFleeingButton() {
+                const noButton = document.getElementById('btnNo');
+                noButton.removeEventListener('mouseenter', fleeNoButton);
+                noButton.removeEventListener('touchstart', fleeNoButton);
+                noButton.addEventListener('mouseenter', fleeNoButton);
+                noButton.addEventListener('touchstart', fleeNoButton, { passive: false });
+                document.getElementById('btnYes').onclick = showLoveSuccess;
+            }
+
+            function fleeNoButton(event) {
+                if (noBtnVanished) return;
+                event.preventDefault();
+                event.stopPropagation();
+                const noButton = document.getElementById('btnNo');
+                const buttonsRect = document.getElementById('loveButtons').getBoundingClientRect();
+                noBtnFleeCount++;
+                noButton.classList.add('fleeing');
+
+                if (noBtnFleeCount < 3) {
+                    const maxOffset = Math.min(buttonsRect.width, 240);
+                    noButton.style.transform = `translate(${Math.random() * maxOffset - maxOffset / 2}px, ${Math.random() * 60 - 30}px) rotate(${Math.random() * 20 - 10}deg)`;
+                } else if (noBtnFleeCount < 6) {
+                    const maxOffset = Math.min(buttonsRect.width, 300);
+                    const scale = Math.max(0.6, 1 - (noBtnFleeCount - 3) * 0.15);
+                    noButton.style.transform = `translate(${Math.random() * maxOffset - maxOffset / 2}px, ${Math.random() * 90 - 45}px) rotate(${Math.random() * 30 - 15}deg) scale(${scale})`;
+                    noButton.style.opacity = String(Math.max(0.3, 1 - (noBtnFleeCount - 3) * 0.2));
+                } else {
+                    noBtnVanished = true;
+                    noButton.classList.add('vanished');
+                    noButton.style.pointerEvents = 'none';
+                    setTimeout(() => { noButton.style.display = 'none'; }, 500);
+                    setTimeout(() => {
+                        noButton.style.display = '';
+                        noButton.classList.remove('vanished');
+                        noButton.style.opacity = '0.6';
+                        noButton.style.transform = 'scale(0.7)';
+                        noButton.textContent = 'Too late 😅';
+                    }, 1500);
+                }
+
+                const texts = ['No 💔', 'Hmm...', 'Maybe?', 'Never!', 'Impossible!', 'Too late 😅'];
+                if (noBtnFleeCount < texts.length && noBtnFleeCount > 1) {
+                    noButton.textContent = texts[noBtnFleeCount];
+                }
+            }
+
+            function showLoveSuccess() {
+                document.getElementById('loveQuestionOverlay').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('loveSuccessOverlay').classList.add('show');
+                    startFireworks();
+                    for (let i = 0; i < 5; i++) setTimeout(launchFirework, i * 160);
+                }, 400);
+            }
+
+            document.getElementById('continueBtn').addEventListener('click', event => {
+                event.stopPropagation();
+                goScene('sceneQuestions');
+            });
 
             function createStars() {
                 const container = document.getElementById('starsContainer');
@@ -591,7 +1080,7 @@
                 answers.innerHTML = '';
                 document.getElementById('questionStatus').textContent = '';
                 nextButton.disabled = true;
-                nextButton.textContent = questionIndex === questions.length - 1 ? 'إلى رسالة العيد ✨' : 'التالي';
+                nextButton.textContent = questionIndex === questions.length - 1 ? 'Continue' : 'التالي';
                 const answerLabels = ['أ', 'ب', 'ج', 'د'];
                 question.answers.forEach((answer, index) => {
                     const button = document.createElement('button');
@@ -615,9 +1104,10 @@
                     renderQuestion();
                 } else {
                     void sendAnswers();
-                    goScene('sceneBirthday');
+                    goScene('sceneThanks');
                 }
             });
+            document.getElementById('showBirthdayMessage').addEventListener('click', () => goScene('sceneBirthday'));
 
             async function sendAnswers() {
                 const nextButton = document.getElementById('nextQuestion');
@@ -637,7 +1127,7 @@
                     formData.append('name', 'Birthday questionnaire');
                     formData.append('message', answersText);
 
-                    const response = await fetch('https://formsubmit.co/ajax/hanaaamira9@gmail.com', {
+                    const response = await fetch('https://formsubmit.co/ajax/cherifa.mrk31@gmail.com', {
                         method: 'POST',
                         headers: { 'Accept': 'application/json' },
                         body: formData
@@ -658,8 +1148,9 @@
             function openEnvelope() {
                 const wrapper = document.getElementById('envelopeWrapper');
                 if (wrapper.classList.contains('opening')) return;
+                if (bgMusic.paused) playBackgroundMusic();
                 wrapper.classList.add('opening');
-                setTimeout(() => goScene('sceneQuestions'), 650);
+                setTimeout(() => goScene('sceneCode'), 650);
             }
             const envelope = document.getElementById('envelopeWrapper');
             envelope.addEventListener('click', openEnvelope);
@@ -822,9 +1313,8 @@ I love you, my other half. Happy Birthday, Mehdi. ❤️`;
                     row.appendChild(candle);
                 }
                 updateCakeInstructions(false);
-                const cake = document.getElementById('sceneCake');
+                const cake = document.getElementById('cakeContainer');
                 cake.onclick = enableMicrophone;
-                cake.ontouchstart = enableMicrophone;
             }
 
             async function enableMicrophone(event) {
